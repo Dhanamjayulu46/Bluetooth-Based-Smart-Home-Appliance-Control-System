@@ -44,6 +44,63 @@ This project demonstrates the practical implementation of Embedded C programming
 ### Development Board
 
 The LPC2129 development board includes an LCD display, push-button switches, and LEDs for testing and controlling the system
-### Development Board Image
+### LPC2129 Development Board
+
+The project is implemented using an LPC2129 development board.
 
 ![LPC2129 Development Board](Images/lpc2129_board.jpg)
+## 4. Software Requirements
+
+The following software tools and applications are used in this project:
+
+| S.No | Software / Application | Purpose |
+|---|---|---|
+| 1 | Embedded C | Programming the LPC2129 microcontroller |
+| 2 | Keil µVision | Writing, compiling and debugging Embedded C programs |
+| 3 | Proteus | Designing and simulating the circuit |
+| 4 | Serial Bluetooth Terminal | Sending control commands from an Android smartphone |
+## 5. Project Working Principle
+
+The system uses the LPC2129 microcontroller to demonstrate a Bluetooth-based smart home appliance control system.
+
+The project supports two operating modes:
+
+### 1. Bluetooth Mode
+
+- The HC-05 Bluetooth module connects the Android smartphone to the LPC2129.
+- The Serial Bluetooth Terminal application sends commands wirelessly.
+- UART communication is used to receive commands from the HC-05 module.
+- The LPC2129 processes the received commands and controls the corresponding outputs.
+- The bulb control is demonstrated in Proteus simulation.
+- The fan operation is indicated using an on-board LED.
+
+### Bluetooth Commands
+
+| Command | Operation |
+|---|---|
+| a | Bulb ON |
+| b | Bulb OFF |
+| c | Fan ON |
+| d | Fan OFF |
+
+### 2. Manual Mode
+
+- SW1 controls the bulb.
+- SW2 controls the fan indicator LED.
+- SW3 switches between Bluetooth mode and Manual mode.
+- The LCD displays the currently selected operating mode.
+
+The project demonstrates Bluetooth communication, UART interfacing, and manual control using the LPC2129 microcontroller.
+## 6. System Block Diagram
+
+The following block diagram represents the overall architecture of the project.
+
+```mermaid
+flowchart TD
+    A[Android Smartphone] --> B[Serial Bluetooth Terminal]
+    B --> C[HC-05 Bluetooth Module]
+    C -->|UART Communication| D[LPC2129 Microcontroller]
+    E[Manual Switches SW1, SW2, SW3] --> D
+    D --> F[LCD Display]
+    D --> G[Bulb Control - Proteus Simulation]
+    D --> H[Fan Indicator - On-board LED]
