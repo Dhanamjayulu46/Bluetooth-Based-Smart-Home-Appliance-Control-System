@@ -93,6 +93,8 @@ The project supports two operating modes:
 The project demonstrates Bluetooth communication, UART interfacing, and manual control using the LPC2129 microcontroller.
 ## 6. System Block Diagram
 
+The following block diagram represents the overall architecture of the project.
+
 ```mermaid
 flowchart TD
     A[Android Smartphone] --> B[Serial Bluetooth Terminal]
@@ -102,4 +104,13 @@ flowchart TD
     D --> F[LCD Display]
     D --> G[Bulb Control - Proteus Simulation]
     D --> H[Fan Indicator - On-board LED]
+
+    style A fill:#FFD700,stroke:#B8860B,color:#000
+    style B fill:#87CEFA,stroke:#00008B,color:#000
+    style C fill:#90EE90,stroke:#006400,color:#000
+    style D fill:#FFA07A,stroke:#FF4500,color:#000
+    style E fill:#DDA0DD,stroke:#800080,color:#000
+    style F fill:#AFEEEE,stroke:#008B8B,color:#000
+    style G fill:#FFB6C1,stroke:#C71585,color:#000
+    style H fill:#98FB98,stroke:#228B22,color:#000
 ```
