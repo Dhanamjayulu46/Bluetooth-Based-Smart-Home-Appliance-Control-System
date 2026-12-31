@@ -94,46 +94,90 @@ The project demonstrates Bluetooth communication, UART interfacing, and manual c
 ## 6. System Block Diagram
 
 The following diagram represents the overall architecture of the project.
+## 8. How to Use
 
-```mermaid
-flowchart TB
-    subgraph INPUT["INPUT SECTION"]
-        direction LR
-        A["📱 Android Smartphone"]
-        B["📲 Serial Bluetooth Terminal"]
-        C["🔵 HC-05 Bluetooth Module"]
-        E["🎛️ Manual Switches<br/>SW1 | SW2 | SW3"]
-        A --> B --> C
-    end
+1. Power ON the LPC2129 development board.
+2. Connect the HC-05 Bluetooth module to your Android smartphone.
+3. Open the Serial Bluetooth Terminal application.
+4. Pair and connect to the HC-05 module.
 
-    C -->|"UART Communication"| D
+### Bluetooth Mode
 
-    subgraph CONTROL["CONTROL SECTION"]
-        D["⚙️ LPC2129<br/>Microcontroller"]
-    end
+Send the following commands through the Serial Bluetooth Terminal:
 
-    E --> D
+| Command | Function |
+|---|---|
+| a | Bulb ON |
+| b | Bulb OFF |
+| c | Fan ON |
+| d | Fan OFF |
 
-    subgraph OUTPUT["OUTPUT SECTION"]
-        direction LR
-        F["🖥️ LCD Display<br/>Mode Status"]
-        G["💡 Bulb Control<br/>Proteus Simulation"]
-        H["🌀 Fan Indicator<br/>On-board LED"]
-    end
+### Manual Mode
 
-    D --> F
-    D --> G
-    D --> H
+- Press SW3 to select Manual Mode.
+- Use SW1 to control the bulb.
+- Use SW2 to control the fan indicator LED.
 
-    style A fill:#FFE082,stroke:#FF8F00,stroke-width:2px,color:#222
-    style B fill:#90CAF9,stroke:#1565C0,stroke-width:2px,color:#222
-    style C fill:#A5D6A7,stroke:#2E7D32,stroke-width:2px,color:#222
-    style D fill:#FFAB91,stroke:#D84315,stroke-width:4px,color:#222
-    style E fill:#CE93D8,stroke:#7B1FA2,stroke-width:2px,color:#222
-    style F fill:#80DEEA,stroke:#00838F,stroke-width:2px,color:#222
-    style G fill:#F48FB1,stroke:#AD1457,stroke-width:2px,color:#222
-    style H fill:#C5E1A5,stroke:#558B2F,stroke-width:2px,color:#222
+The LCD displays the currently selected operating mode.
+![System Block Diagram](Images/system_block_diagram.png)
+## 7. Source Code
 
-    style INPUT fill:#E3F2FD,stroke:#1976D2,stroke-width:2px
-    style CONTROL fill:#FFF3E0,stroke:#EF6C00,stroke-width:2px
-    style OUTPUT fill:#E8F5E9,stroke:#388E3C,stroke-width:2px
+The project is developed using Embedded C for the LPC2129 microcontroller.
+
+The source code files are available in the `Code` folder.
+## 8. How to Use
+
+1. Power ON the LPC2129 development board.
+2. Connect the HC-05 Bluetooth module to your Android smartphone.
+3. Open the Serial Bluetooth Terminal application.
+4. Pair and connect to the HC-05 module.
+
+### Bluetooth Mode
+
+Send the following commands through the Serial Bluetooth Terminal:
+
+| Command | Function |
+|---|---|
+| a | Bulb ON |
+| b | Bulb OFF |
+| c | Fan ON |
+| d | Fan OFF |
+
+### Manual Mode
+
+- Press SW3 to select Manual Mode.
+- Use SW1 to control the bulb.
+- Use SW2 to control the fan indicator LED.
+
+The LCD displays the currently selected operating mode.
+## 9. Project Output and Results
+
+The Bluetooth-Based Smart Home Appliance Control System was successfully implemented using the LPC2129 microcontroller.
+
+The system demonstrates the following results:
+
+- Successfully established Bluetooth communication using the HC-05 module.
+- Received commands from an Android smartphone using the Serial Bluetooth Terminal application.
+- Controlled bulb and fan operations using Bluetooth commands.
+- Implemented manual control using on-board switches.
+- Displayed the operating mode on the LCD.
+- Successfully implemented switching between Bluetooth Mode and Manual Mode.
+
+The project demonstrates wireless appliance control using Embedded C and UART communication.
+## 10. Future Enhancements
+
+- Control more home appliances using Bluetooth communication.
+- Develop a dedicated Android application for appliance control.
+- Add Wi-Fi connectivity for remote appliance control over the internet.
+- Integrate sensors for automatic appliance operation.
+- Implement voice-controlled home automation.
+- Improve the system with real-time monitoring and feedback.
+## 11. Conclusion
+
+The Bluetooth-Based Smart Home Appliance Control System was successfully developed using the LPC2129 microcontroller and HC-05 Bluetooth module.
+
+The project demonstrates wireless appliance control through an Android smartphone and manual operation using on-board switches.
+
+UART communication was implemented to receive Bluetooth commands, while the LCD displays the current operating mode.
+
+This project provided practical knowledge of Embedded C programming, microcontroller interfacing, UART communication, and Bluetooth-based home automation.
