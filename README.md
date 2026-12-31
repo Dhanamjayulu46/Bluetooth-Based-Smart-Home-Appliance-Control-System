@@ -93,24 +93,48 @@ The project supports two operating modes:
 The project demonstrates Bluetooth communication, UART interfacing, and manual control using the LPC2129 microcontroller.
 ## 6. System Block Diagram
 
-The following block diagram represents the overall architecture of the project.
+The following diagram represents the overall architecture of the project.
 
 ```mermaid
-flowchart TD
-    A[Android Smartphone] --> B[Serial Bluetooth Terminal]
-    B --> C[HC-05 Bluetooth Module]
-    C -->|UART Communication| D[LPC2129 Microcontroller]
-    E[Manual Switches SW1, SW2, SW3] --> D
-    D --> F[LCD Display]
-    D --> G[Bulb Control - Proteus Simulation]
-    D --> H[Fan Indicator - On-board LED]
+flowchart TB
+    subgraph INPUT["INPUT SECTION"]
+        direction LR
+        A["📱 Android Smartphone"]
+        B["📲 Serial Bluetooth Terminal"]
+        C["🔵 HC-05 Bluetooth Module"]
+        E["🎛️ Manual Switches<br/>SW1 | SW2 | SW3"]
+        A --> B --> C
+    end
 
-    style A fill:#FFD700,stroke:#B8860B,color:#000
-    style B fill:#87CEFA,stroke:#00008B,color:#000
-    style C fill:#90EE90,stroke:#006400,color:#000
-    style D fill:#FFA07A,stroke:#FF4500,color:#000
-    style E fill:#DDA0DD,stroke:#800080,color:#000
-    style F fill:#AFEEEE,stroke:#008B8B,color:#000
-    style G fill:#FFB6C1,stroke:#C71585,color:#000
-    style H fill:#98FB98,stroke:#228B22,color:#000
+    C -->|"UART Communication"| D
+
+    subgraph CONTROL["CONTROL SECTION"]
+        D["⚙️ LPC2129<br/>Microcontroller"]
+    end
+
+    E --> D
+
+    subgraph OUTPUT["OUTPUT SECTION"]
+        direction LR
+        F["🖥️ LCD Display<br/>Mode Status"]
+        G["💡 Bulb Control<br/>Proteus Simulation"]
+        H["🌀 Fan Indicator<br/>On-board LED"]
+    end
+
+    D --> F
+    D --> G
+    D --> H
+
+    style A fill:#FFE082,stroke:#FF8F00,stroke-width:2px,color:#222
+    style B fill:#90CAF9,stroke:#1565C0,stroke-width:2px,color:#222
+    style C fill:#A5D6A7,stroke:#2E7D32,stroke-width:2px,color:#222
+    style D fill:#FFAB91,stroke:#D84315,stroke-width:4px,color:#222
+    style E fill:#CE93D8,stroke:#7B1FA2,stroke-width:2px,color:#222
+    style F fill:#80DEEA,stroke:#00838F,stroke-width:2px,color:#222
+    style G fill:#F48FB1,stroke:#AD1457,stroke-width:2px,color:#222
+    style H fill:#C5E1A5,stroke:#558B2F,stroke-width:2px,color:#222
+
+    style INPUT fill:#E3F2FD,stroke:#1976D2,stroke-width:2px
+    style CONTROL fill:#FFF3E0,stroke:#EF6C00,stroke-width:2px
+    style OUTPUT fill:#E8F5E9,stroke:#388E3C,stroke-width:2px
 ```
