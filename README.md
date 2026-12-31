@@ -137,4 +137,3 @@ flowchart TB
     style INPUT fill:#E3F2FD,stroke:#1976D2,stroke-width:2px
     style CONTROL fill:#FFF3E0,stroke:#EF6C00,stroke-width:2px
     style OUTPUT fill:#E8F5E9,stroke:#388E3C,stroke-width:2px
-```
